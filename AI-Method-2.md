@@ -1,4 +1,6 @@
 ## 2. Traces, exceptions and plugin execution as dependencies
+Example configuration can be found [here](https://github.com/delegateas/XrmFramework/tree/AI-Method-2/XrmOrg/XrmOrg.XrmSolution/Plugins).
+
 The second method of logging extends on the first by timing each execution and tracking them as dependencies, 
 such that a timeline of plugin execution is formed in AI.
 We keep correlation of each trace item, but add a visual representation of our traces.
