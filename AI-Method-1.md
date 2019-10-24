@@ -6,7 +6,7 @@ but correlates traces across invocation.
 ### Setting it up
 1. Copy the DGTracingService and IDGTracingService into your plugins project
 2. Insert your instrumentation key at the top of DGTracingService
-   - It is also possible to fetch the instrumentation key with the `OrganizationService` that resides in the same `LocalPluginContext` constructor
+   - It is also possible to fetch the instrumentation key with the `OrganizationService` that resides in the `LocalPluginContext` constructor step 3 uses
 3. Below line containing `this.TracingService = (ITracingService)serviceProvider.GetService(typeof(ITracingService));` add 
 ```C#
 this.TracingService = new DGTracingService(this.TracingService, this.PluginExecutionContext.CorrelationId);
