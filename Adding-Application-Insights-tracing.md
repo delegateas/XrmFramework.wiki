@@ -36,5 +36,6 @@ You can use the `OrganizationService` to fetch a record and construct the `DGTra
 ```C#
 var res = this.OrganizationAdminService.Retrieve( /*....*/)./*...*/;
 this.TracingService = new DGTracingService(this.TracingService, this.PluginExecutionContext.CorrelationId, res/*...*/);
+// this.DGTracingService = (IDGTracingService)this.TracingService;
 ```
 
