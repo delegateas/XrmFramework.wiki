@@ -1,4 +1,6 @@
 ## 1. Traces only
+Example configuration can be found [here](https://github.com/delegateas/XrmFramework/tree/AI-Method-1/XrmOrg/XrmOrg.XrmSolution/Plugins).
+
 This first method of logging sends the same trace Dynamics 365 logs to AI, 
 but correlates traces across invocation.
 <br />The logs would look like this:
