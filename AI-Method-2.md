@@ -8,7 +8,7 @@ We keep correlation of each trace item, but add a visual representation of our t
 ### Setting it up
 1. Copy the DGTracingService and IDGTracingService into your plugins project
 2. Insert your instrumentation key at the top of DGTracingService
-   - It is also possible to fetch the instrumentation key with the `OrganizationService` that resides in the `LocalPluginContext` constructor step 3 uses
+   - It is also possible to fetch the instrumentation key with the `OrganizationService` that resides in the `LocalPluginContext` constructor step 4 uses
 3. Inside `Plugin.cs` Add the following attribute above the `LocalPluginContext` constructor
 ```C#
 internal IDGTracingService DGTracingService {
@@ -18,7 +18,7 @@ internal IDGTracingService DGTracingService {
 }
 
 ```
-4. Inside `Plugin.cs` Below line containing `this.TracingService = (ITracingService)serviceProvider.GetService(typeof(ITracingService));` add 
+4. Inside `Plugin.cs`s `LocalPluginContext` constructor below line containing `this.TracingService = (ITracingService)serviceProvider.GetService(typeof(ITracingService));` add 
 ```C#
 this.TracingService = new DGTracingService(this.TracingService, this.PluginExecutionContext.CorrelationId);
 this.DGTracingService = (IDGTracingService)this.TracingService;
