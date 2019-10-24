@@ -6,7 +6,7 @@ In most applications this type of logging is too simple, and something like Appl
 Using this guide, you can add Application Insights tracing to run along the simple tracing Dynamics offers.
 <br /> **This will not prevent sending traces to Dynamics 365**
 
-We cover 2 types logging to Application Insights:
+We cover 2 methods of logging to Application Insights:
 1. Traces only
 2. Traces, exceptions and plugin execution as Dependencies
 
@@ -29,3 +29,12 @@ After adding the NuGet package, ILRepack has to be configured to include the new
 </ItemGroup>
 // .. 
 ```
+
+## Instrumentation key management
+If you wish to retrieve your instrumentation key through a "secret" record, this is possible inside `LocalPluginContext` constructor.
+You can use the `OrganizationService` to fetch a record and construct the `DGTracingService` with the retrieved key. 
+```C#
+var res = this.OrganizationAdminService.Retrieve( /*....*/)./*...*/;
+this.TracingService = new DGTracingService(this.TracingService, this.PluginExecutionContext.CorrelationId, res/*...*/);
+```
+
